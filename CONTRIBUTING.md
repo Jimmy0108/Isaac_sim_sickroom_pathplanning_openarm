@@ -22,7 +22,11 @@ python3 robots/openarm/check.py
 ## 提交與驗收
 
 - 提交訊息使用 `feat:`、`fix:`、`docs:` 或 `test:`。PR 說明實際跑過的測試及仍待確認的項目。
-- 開發版程式與已發布 ZIP 要分清楚。準備發布時重建受影響的包、更新 SHA256SUMS.txt，再以 Python 3.11 以上執行 `python3 robots/openarm/check.py --full`。
+- 開發版程式與已發布 ZIP 要分清楚。新版本請另建版本目錄並重建安裝包、建立獨立清單，再以 Python 3.11 以上執行 `python3 robots/openarm/check.py --full`。
 - 模型或車體配置改變後需重新核對接觸、雷達安裝、外框、方向與停穩。離線 CI 不能替代模擬現場驗收。
 - 每次實驗保留唯一 session、提交 SHA、場景版本、物理頻率、姿勢、左右負重、升降高度、行駛方向、目標與量測初速、控制器、停車距離、Jerk 計算方法及中止原因。各控制器在同條件下配對。
 - 原始輸出不要覆蓋。大型資料用 Git LFS 或版本化研究封存，將檔案連結和雜湊一併提交。不得將私鑰、登入資料和私人位址送入版本庫。
+
+## 歷史資料保護
+
+CI 以 PR 基準提交核對 D4.1 的 CPU_tests.csv、兩份發布 ZIP 及各自的 SHA256SUMS.txt 條目。ZIP 只核對 Git LFS 物件識別碼，完整檔案驗證仍須執行 --full。開發中可修改程式，另存新版本的測試證據和發布包。
