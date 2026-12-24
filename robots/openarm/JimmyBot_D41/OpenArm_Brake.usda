@@ -1,0 +1,1237 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    subLayers = [
+        @./Ward_CustomRobot_v3.usd@
+    ]
+    timeCodesPerSecond = 180
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "ActionGraph" (
+        active = false
+    )
+    {
+    }
+
+    over "LocalROSDrive" (
+        active = false
+    )
+    {
+    }
+
+    over "AGV_configured_v66"
+    {
+        double3 xformOp:translate = (2.35, 0.14484572910698956, -4.152694399542548)
+
+        def "TZAGV_B02_vendor_v4"
+        {
+            def "TZAGV_B02_root"
+            {
+                def "base_link" (
+                    prepend apiSchemas = ["PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0.004818182, 0, 0.2907273)
+                    float3 physics:diagonalInertia = (5.9395213, 9.885579, 12.321221)
+                    float physics:mass = 110
+                    quatf physics:principalAxes = (0.5077999, -0.5077999, -0.49207646, -0.49207646)
+
+                    def Xform "D4_visual" (
+                        prepend references = @./D4_parts.usdc@</Parts/base_link>
+                    )
+                    {
+                    }
+
+                    def Cube "D4_contact0" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        double size = 1
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.49, 0.46, 0.57)
+                        double3 xformOp:translate = (0.04, 0, 0.73)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Cube "D4_contact1" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        double size = 1
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.076, 0.139, 1.06)
+                        double3 xformOp:translate = (-0.076, 0, 0.975)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "slide_mount" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (-0.04, 0, 0)
+                    float3 physics:diagonalInertia = (0.013925, 0.018125, 0.02225)
+                    float physics:mass = 3
+                    quatf physics:principalAxes = (0.5, 0.5, 0.5, 0.5)
+                    quatf xformOp:orient = (6.123234e-17, 0, 0, 1)
+                    double3 xformOp:translate = (-0.179, 0.0015, 1.263774)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def PhysicsPrismaticJoint "lift_joint" (
+                        prepend apiSchemas = ["PhysicsDriveAPI:linear", "PhysxJointAPI", "PhysicsJointStateAPI:linear"]
+                    )
+                    {
+                        float drive:linear:physics:damping = 3500
+                        float drive:linear:physics:maxForce = 600
+                        float drive:linear:physics:stiffness = 250000
+                        float drive:linear:physics:targetPosition = -0
+                        uniform token drive:linear:physics:type = "force"
+                        uniform token physics:axis = "Z"
+                        rel physics:body0 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/base_link>
+                        rel physics:body1 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/slide_mount>
+                        point3f physics:localPos0 = (-0.179, 0.0015, 1.263774)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (6.123234e-17, 0, 0, 1)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = -0.095
+                        float physics:upperLimit = 0
+                        float physxJoint:maxJointVelocity = 0.08
+                        float state:linear:physics:position = -0
+                    }
+
+                    def Xform "D4_visual" (
+                        prepend references = @./D4_parts.usdc@</Parts/slide_mount>
+                    )
+                    {
+                    }
+
+                    def Cube "D4_contact0" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        double size = 1
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.14999728, 0.15999667, 0.23175)
+                        double3 xformOp:translate = (-0.009751497013716262, 0.000024423189386175992, 0.015124974530000057)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "openarm_left_link0" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (-0.00094833627, -0.0001580207, 0.030768603)
+                    float3 physics:diagonalInertia = (0.00096178264, 0.0011249774, 0.00147324)
+                    float physics:mass = 1.1432285
+                    quatf physics:principalAxes = (0.69637847, -0.03858746, -0.028528744, 0.71606857)
+                    quatf xformOp:orient = (6.123234e-17, 0, 0.7071081, -0.70710546)
+                    double3 xformOp:translate = (-0.179, -0.028499999999999998, 1.263774)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def PhysicsFixedJoint "openarm_left_link0_mount_joint"
+                    {
+                        rel physics:body0 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/slide_mount>
+                        rel physics:body1 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_left_link0>
+                        point3f physics:localPos0 = (0, 0.03, 0)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (-0.70710546, 0.7071081, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                    }
+
+                    def Xform "D4_visual" (
+                        prepend references = @./D4_parts.usdc@</Parts/openarm_left_link0>
+                    )
+                    {
+                    }
+
+                    def Cube "D4_contact0" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        double size = 1
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.098, 0.122000046, 0.07130029)
+                        double3 xformOp:translate = (5.273559366969494e-16, 3.34715459168744e-9, 0.02687269188449489)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "openarm_left_link1" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0.0011467658, -0.000033199878, 0.053952843)
+                    float3 physics:diagonalInertia = (0.0010144744, 0.0012729997, 0.0015685258)
+                    float physics:mass = 1.1416684
+                    quatf physics:principalAxes = (0.7253989, 0.000030298377, -0.688324, 0.0025515219)
+                    quatf xformOp:orient = (6.123234e-17, 0, 0.7071081, -0.70710546)
+                    double3 xformOp:translate = (-0.179, -0.09099999999957836, 1.263773770424681)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def PhysicsRevoluteJoint "openarm_left_joint1" (
+                        prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysxJointAPI", "PhysicsJointStateAPI:angular"]
+                    )
+                    {
+                        float drive:angular:physics:damping = 2
+                        float drive:angular:physics:maxForce = 40
+                        float drive:angular:physics:stiffness = 55
+                        float drive:angular:physics:targetPosition = 0
+                        uniform token drive:angular:physics:type = "force"
+                        uniform token physics:axis = "Z"
+                        rel physics:body0 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_left_link0>
+                        rel physics:body1 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_left_link1>
+                        point3f physics:localPos0 = (0, -0, 0.0625)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1, 0, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = -200.00003
+                        float physics:upperLimit = 79.99998
+                        float physxJoint:maxJointVelocity = 959.9716
+                        float state:angular:physics:position = 0
+                    }
+
+                    def Xform "D4_visual" (
+                        prepend references = @./D4_parts.usdc@</Parts/openarm_left_link1>
+                    )
+                    {
+                    }
+
+                    def Cube "D4_contact0" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        double size = 1
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.095, 0.098, 0.11450007)
+                        double3 xformOp:translate = (0.0015000000000006258, -4.2458123919106305e-7, 0.051772729534257614)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "openarm_left_link2" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (-0.021703709, 2.0145102e-8, 0.03256649)
+                    float3 physics:diagonalInertia = (0.00016934324, 0.00037600604, 0.0004216507)
+                    float physics:mass = 0.27750927
+                    quatf physics:principalAxes = (0.0051501477, 0.86552083, 0.00083629414, 0.5008458)
+                    quatf xformOp:orient = (6.123234e-17, 0, 1, 0.0000018366001)
+                    double3 xformOp:translate = (-0.179, -0.15099999999917357, 1.2637735500323748)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def PhysicsRevoluteJoint "openarm_left_joint2" (
+                        prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysxJointAPI", "PhysicsJointStateAPI:angular"]
+                    )
+                    {
+                        float drive:angular:physics:damping = 2
+                        float drive:angular:physics:maxForce = 40
+                        float drive:angular:physics:stiffness = 55
+                        float drive:angular:physics:targetPosition = -0
+                        uniform token drive:angular:physics:type = "force"
+                        uniform token physics:axis = "X"
+                        rel physics:body0 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_left_link1>
+                        rel physics:body1 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_left_link2>
+                        point3f physics:localPos0 = (0, -0, 0.06)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (0.70710677, -0.70710677, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = -9.999986
+                        float physics:upperLimit = 189.99998
+                        float physxJoint:maxJointVelocity = 959.9716
+                        float state:angular:physics:position = -0
+                    }
+
+                    def Xform "D4_visual" (
+                        prepend references = @./D4_parts.usdc@</Parts/openarm_left_link2>
+                    )
+                    {
+                    }
+
+                    def Cube "D4_contact0" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        double size = 1
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.08322, 0.097976625, 0.119750045)
+                        double3 xformOp:translate = (-0.0067900000000004485, -0.00002276652392889031, 0.010874599082990776)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "openarm_left_link3" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (-0.002104752, 0.00055490853, 0.0904747)
+                    float3 physics:diagonalInertia = (0.00066061306, 0.004319339, 0.0043720477)
+                    float physics:mass = 1.0738634
+                    quatf physics:principalAxes = (-0.0024994458, 0.70605284, 0.0094754705, 0.7080914)
+                    quatf xformOp:orient = (6.123234e-17, 0, 1, 0.0000018366001)
+                    double3 xformOp:translate = (-0.179, -0.15099975664965987, 1.1975235500328216)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def PhysicsRevoluteJoint "openarm_left_joint3" (
+                        prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysxJointAPI", "PhysicsJointStateAPI:angular"]
+                    )
+                    {
+                        float drive:angular:physics:damping = 1
+                        float drive:angular:physics:maxForce = 27
+                        float drive:angular:physics:stiffness = 30
+                        float drive:angular:physics:targetPosition = 0
+                        uniform token drive:angular:physics:type = "force"
+                        uniform token physics:axis = "Z"
+                        rel physics:body0 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_left_link2>
+                        rel physics:body1 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_left_link3>
+                        point3f physics:localPos0 = (0, -0, 0.06625)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1, 0, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = -89.999985
+                        float physics:upperLimit = 89.999985
+                        float physxJoint:maxJointVelocity = 311.99994
+                        float state:angular:physics:position = 0
+                    }
+
+                    def Xform "D4_visual" (
+                        prepend references = @./D4_parts.usdc@</Parts/openarm_left_link3>
+                    )
+                    {
+                    }
+
+                    def Cube "D4_contact0" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        double size = 1
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.07732097, 0.076500356, 0.18549824)
+                        double3 xformOp:translate = (-0.003839514653520698, -0.002773439725996075, 0.0894986025568899)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "openarm_left_link4" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (-0.002900683, 0.0011942417, 0.06339637)
+                    float3 physics:diagonalInertia = (0.0003250488, 0.00051859574, 0.00062435545)
+                    float physics:mass = 0.6348535
+                    quatf physics:principalAxes = (0.084232934, -0.67974865, -0.05674666, 0.726379)
+                    quatf xformOp:orient = (6.123234e-17, 0, 1, 0.0000018366001)
+                    double3 xformOp:translate = (-0.179, -0.1509991918951281, 1.0437735500338587)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def PhysicsRevoluteJoint "openarm_left_joint4" (
+                        prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysxJointAPI", "PhysicsJointStateAPI:angular"]
+                    )
+                    {
+                        float drive:angular:physics:damping = 1
+                        float drive:angular:physics:maxForce = 27
+                        float drive:angular:physics:stiffness = 30
+                        float drive:angular:physics:targetPosition = 0
+                        uniform token drive:angular:physics:type = "force"
+                        uniform token physics:axis = "Y"
+                        rel physics:body0 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_left_link3>
+                        rel physics:body1 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_left_link4>
+                        point3f physics:localPos0 = (0, 0, 0.15375)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1, 0, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = 0
+                        float physics:upperLimit = 140
+                        float physxJoint:maxJointVelocity = 311.99994
+                        float state:angular:physics:position = 0
+                    }
+
+                    def Xform "D4_visual" (
+                        prepend references = @./D4_parts.usdc@</Parts/openarm_left_link4>
+                    )
+                    {
+                    }
+
+                    def Cube "D4_contact0" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        double size = 1
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.074995406, 0.08420021, 0.12797311)
+                        double3 xformOp:translate = (-0.0049977026969996174, 0.000026373943644276976, 0.03551311089532276)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "openarm_left_link5" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (-0.0030496651, -0.0008866902, 0.043079805)
+                    float3 physics:diagonalInertia = (0.0003233869, 0.0004205488, 0.00044806433)
+                    float physics:mass = 0.6156588
+                    quatf physics:principalAxes = (-0.54814225, -0.41391987, 0.59934783, -0.4110871)
+                    quatf xformOp:orient = (6.123234e-17, 0, 1, 0.0000018366001)
+                    double3 xformOp:translate = (-0.179, -0.15099884110450834, 0.948273550034503)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def PhysicsRevoluteJoint "openarm_left_joint5" (
+                        prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysxJointAPI", "PhysicsJointStateAPI:angular"]
+                    )
+                    {
+                        float drive:angular:physics:damping = 0.1
+                        float drive:angular:physics:maxForce = 7
+                        float drive:angular:physics:stiffness = 10
+                        float drive:angular:physics:targetPosition = 0
+                        uniform token drive:angular:physics:type = "force"
+                        uniform token physics:axis = "Z"
+                        rel physics:body0 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_left_link4>
+                        rel physics:body1 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_left_link5>
+                        point3f physics:localPos0 = (0, -0, 0.0955)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1, 0, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = -89.999985
+                        float physics:upperLimit = 89.999985
+                        float physxJoint:maxJointVelocity = 1199.9998
+                        float state:angular:physics:position = 0
+                    }
+
+                    def Xform "D4_visual" (
+                        prepend references = @./D4_parts.usdc@</Parts/openarm_left_link5>
+                    )
+                    {
+                    }
+
+                    def Cube "D4_contact0" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        double size = 1
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.0776, 0.07600008, 0.13500005)
+                        double3 xformOp:translate = (-4.85722573273506e-15, 0.000026007431967869227, 0.06299955652706501)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "openarm_left_link6" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0.00036341298, -0.0003323053, -0.00009498375)
+                    float3 physics:diagonalInertia = (0.00014287542, 0.00015660639, 0.0001595182)
+                    float physics:mass = 0.47520277
+                    quatf physics:principalAxes = (-0.20283246, 0.97822315, 0.026702099, -0.03500645)
+                    quatf xformOp:orient = (6.123234e-17, 0, 1, 0.0000018366001)
+                    double3 xformOp:translate = (-0.179, -0.1509983984838834, 0.8277735500353159)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def PhysicsRevoluteJoint "openarm_left_joint6" (
+                        prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysxJointAPI", "PhysicsJointStateAPI:angular"]
+                    )
+                    {
+                        float drive:angular:physics:damping = 0.1
+                        float drive:angular:physics:maxForce = 7
+                        float drive:angular:physics:stiffness = 10
+                        float drive:angular:physics:targetPosition = 0
+                        uniform token drive:angular:physics:type = "force"
+                        uniform token physics:axis = "X"
+                        rel physics:body0 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_left_link5>
+                        rel physics:body1 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_left_link6>
+                        point3f physics:localPos0 = (0, -0, 0.1205)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1, 0, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = -44.999992
+                        float physics:upperLimit = 44.999992
+                        float physxJoint:maxJointVelocity = 1199.9998
+                        float state:angular:physics:position = 0
+                    }
+
+                    def Xform "D4_visual" (
+                        prepend references = @./D4_parts.usdc@</Parts/openarm_left_link6>
+                    )
+                    {
+                    }
+
+                    def Cube "D4_contact0" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        double size = 1
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.075, 0.07250024, 0.121000096)
+                        double3 xformOp:translate = (1.5265566588595902e-16, 0.008275649666098867, -0.032000377566998826)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "openarm_left_link7" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (-0.000098974546, -0.0033724448, 0.061389197)
+                    float3 physics:diagonalInertia = (0.00015807858, 0.00036355178, 0.0003637831)
+                    float physics:mass = 0.40549713
+                    quatf physics:principalAxes = (0.13394336, 0.6943048, 0.13394336, 0.6943048)
+                    quatf xformOp:orient = (6.123234e-17, 0, 1, 0.0000018366001)
+                    double3 xformOp:translate = (-0.179, -0.1509983984838834, 0.8277735500353159)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def PhysicsRevoluteJoint "openarm_left_joint7" (
+                        prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysxJointAPI", "PhysicsJointStateAPI:angular"]
+                    )
+                    {
+                        float drive:angular:physics:damping = 0.1
+                        float drive:angular:physics:maxForce = 7
+                        float drive:angular:physics:stiffness = 10
+                        float drive:angular:physics:targetPosition = -0
+                        uniform token drive:angular:physics:type = "force"
+                        uniform token physics:axis = "Y"
+                        rel physics:body0 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_left_link6>
+                        rel physics:body1 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_left_link7>
+                        point3f physics:localPos0 = (0, -0, 0)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1, 0, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = -89.999985
+                        float physics:upperLimit = 89.999985
+                        float physxJoint:maxJointVelocity = 1199.9998
+                        float state:angular:physics:position = -0
+                    }
+
+                    def Xform "D4_visual" (
+                        prepend references = @./D4_parts.usdc@</Parts/openarm_left_link7>
+                    )
+                    {
+                    }
+
+                    def Cube "D4_contact0" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        double size = 1
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.057, 0.06300003, 0.11300069)
+                        double3 xformOp:translate = (-0.000001000000000792034, -0.00297452940417201, 0.038999794377018004)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "openarm_left_hand" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0, 0, 0.005122941)
+                    float3 physics:diagonalInertia = (0.000054891425, 0.00025164548, 0.00029060934)
+                    float physics:mass = 0.17231117
+                    quatf physics:principalAxes = (0.68546474, 0, 0, 0.72810584)
+                    quatf xformOp:orient = (6.123234e-17, 0, 1, 0.0000018366001)
+                    double3 xformOp:translate = (-0.179, -0.15099803079654273, 0.7276735500359912)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def PhysicsFixedJoint "openarm_left_hand_joint"
+                    {
+                        rel physics:body0 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_left_link7>
+                        rel physics:body1 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_left_hand>
+                        point3f physics:localPos0 = (6.129357e-18, 0, 0.1001)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1, 0, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                    }
+
+                    def Xform "D4_visual" (
+                        prepend references = @./D4_parts.usdc@</Parts/openarm_left_hand>
+                    )
+                    {
+                    }
+
+                    def Cube "D4_contact0" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        double size = 1
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.071646094, 0.16811599, 0.031000406)
+                        double3 xformOp:translate = (-0.0000010000000006393783, 0.000025212553494795287, 0.004900181872676458)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "openarm_left_right_finger" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0.0046466975, -0.012178906, 0.013352894)
+                    float3 physics:diagonalInertia = (0.000017270133, 0.00003373831, 0.00004240777)
+                    float physics:mass = 0.074449986
+                    quatf physics:principalAxes = (-0.43062797, 0.43588623, 0.627076, 0.4809765)
+                    quatf xformOp:orient = (6.123234e-17, 0, 1, 0.0000018366001)
+                    double3 xformOp:translate = (-0.179, -0.19999797569820904, 0.7126733700492823)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def PhysicsPrismaticJoint "openarm_left_finger_joint1" (
+                        prepend apiSchemas = ["PhysicsDriveAPI:linear", "PhysxJointAPI", "PhysicsJointStateAPI:linear"]
+                    )
+                    {
+                        float drive:linear:physics:damping = 100
+                        float drive:linear:physics:maxForce = 150.75
+                        float drive:linear:physics:stiffness = 20000
+                        float drive:linear:physics:targetPosition = -0.044
+                        uniform token drive:linear:physics:type = "force"
+                        uniform token physics:axis = "Y"
+                        rel physics:body0 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_left_hand>
+                        rel physics:body1 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_left_right_finger>
+                        point3f physics:localPos0 = (0, -0.005, 0.015)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1, 0, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = -0.044
+                        float physics:upperLimit = -0
+                        float physxJoint:maxJointVelocity = 0.661
+                        float state:linear:physics:position = -0.044
+                    }
+
+                    def Xform "D4_visual" (
+                        prepend references = @./D4_parts.usdc@</Parts/openarm_left_right_finger>
+                    )
+                    {
+                    }
+
+                    def Cube "D4_contact0" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        double size = 1
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.061, 0.033361163, 0.08880008)
+                        double3 xformOp:translate = (-0.0000010270189230582316, -0.011794208594562833, 0.04049983224960123)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "openarm_left_left_finger" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (-0.0046466975, 0.012178906, 0.013352894)
+                    float3 physics:diagonalInertia = (0.000017270133, 0.00003373831, 0.00004240777)
+                    float physics:mass = 0.074449986
+                    quatf physics:principalAxes = (0.627076, -0.4809765, -0.43062797, -0.43588623)
+                    quatf xformOp:orient = (6.123234e-17, 0, 1, 0.0000018366001)
+                    double3 xformOp:translate = (-0.179, -0.1019979756988702, 0.7126737300229026)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def PhysicsPrismaticJoint "openarm_left_finger_joint2" (
+                        prepend apiSchemas = ["PhysicsDriveAPI:linear", "PhysxJointAPI", "PhysicsJointStateAPI:linear"]
+                    )
+                    {
+                        float drive:linear:physics:damping = 100
+                        float drive:linear:physics:maxForce = 150.75
+                        float drive:linear:physics:stiffness = 20000
+                        float drive:linear:physics:targetPosition = 0.044
+                        uniform token drive:linear:physics:type = "force"
+                        uniform token physics:axis = "Y"
+                        rel physics:body0 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_left_hand>
+                        rel physics:body1 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_left_left_finger>
+                        point3f physics:localPos0 = (0, 0.005, 0.015)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1, 0, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = 0
+                        float physics:upperLimit = 0.044
+                        float physxJoint:maxJointVelocity = 0.661
+                        float state:linear:physics:position = 0.044
+                    }
+
+                    def Xform "D4_visual" (
+                        prepend references = @./D4_parts.usdc@</Parts/openarm_left_left_finger>
+                    )
+                    {
+                    }
+
+                    def Cube "D4_contact0" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        double size = 1
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.061, 0.03336175, 0.08880046)
+                        double3 xformOp:translate = (-9.729810771380576e-7, 0.011844351653429171, 0.040500479535958145)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "openarm_right_link0" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (-0.00094833627, 0.0001580207, 0.030768603)
+                    float3 physics:diagonalInertia = (0.00096178264, 0.0011249774, 0.00147324)
+                    float physics:mass = 1.1432285
+                    quatf physics:principalAxes = (-0.69637847, -0.03858746, 0.028528744, 0.71606857)
+                    quatf xformOp:orient = (6.123234e-17, 0, 0.7071081, 0.70710546)
+                    double3 xformOp:translate = (-0.179, 0.0315, 1.263774)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def PhysicsFixedJoint "openarm_right_link0_mount_joint"
+                    {
+                        rel physics:body0 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/slide_mount>
+                        rel physics:body1 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_right_link0>
+                        point3f physics:localPos0 = (0, -0.03, 0)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (0.70710546, 0.7071081, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                    }
+
+                    def Xform "D4_visual" (
+                        prepend references = @./D4_parts.usdc@</Parts/openarm_right_link0>
+                    )
+                    {
+                    }
+
+                    def Cube "D4_contact0" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        double size = 1
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.098, 0.122000046, 0.07129992)
+                        double3 xformOp:translate = (5.828670879282072e-16, -3.5143800543313564e-9, 0.026827350357187828)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "openarm_right_link1" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0.0011467658, 0.000033199878, 0.053952843)
+                    float3 physics:diagonalInertia = (0.0010144744, 0.0012729997, 0.0015685258)
+                    float physics:mass = 1.1416684
+                    quatf physics:principalAxes = (0.0025515219, -0.688324, 0.000030298377, 0.7253989)
+                    quatf xformOp:orient = (6.123234e-17, 0, 0.7071081, 0.70710546)
+                    double3 xformOp:translate = (-0.179, 0.09399999999957837, 1.263773770424681)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def PhysicsRevoluteJoint "openarm_right_joint1" (
+                        prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysxJointAPI", "PhysicsJointStateAPI:angular"]
+                    )
+                    {
+                        float drive:angular:physics:damping = 2
+                        float drive:angular:physics:maxForce = 40
+                        float drive:angular:physics:stiffness = 55
+                        float drive:angular:physics:targetPosition = 0
+                        uniform token drive:angular:physics:type = "force"
+                        uniform token physics:axis = "Z"
+                        rel physics:body0 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_right_link0>
+                        rel physics:body1 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_right_link1>
+                        point3f physics:localPos0 = (0, 0, 0.0625)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1, 0, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = -79.99998
+                        float physics:upperLimit = 200.00003
+                        float physxJoint:maxJointVelocity = 959.9716
+                        float state:angular:physics:position = 0
+                    }
+
+                    def Xform "D4_visual" (
+                        prepend references = @./D4_parts.usdc@</Parts/openarm_right_link1>
+                    )
+                    {
+                    }
+
+                    def Cube "D4_contact0" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        double size = 1
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.095, 0.098, 0.11450007)
+                        double3 xformOp:translate = (0.0015000000000012087, 4.244140151751785e-7, 0.051727204346695)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "openarm_right_link2" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (-0.021703709, -2.0145102e-8, 0.03256649)
+                    float3 physics:diagonalInertia = (0.00016934324, 0.00037600604, 0.0004216507)
+                    float physics:mass = 0.27750927
+                    quatf physics:principalAxes = (0.5008458, 0.00083629414, 0.86552083, 0.0051501477)
+                    quatf xformOp:orient = (6.123234e-17, 0, 1, -0.0000018366001)
+                    double3 xformOp:translate = (-0.179, 0.15399999999917358, 1.2637735500323748)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def PhysicsRevoluteJoint "openarm_right_joint2" (
+                        prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysxJointAPI", "PhysicsJointStateAPI:angular"]
+                    )
+                    {
+                        float drive:angular:physics:damping = 2
+                        float drive:angular:physics:maxForce = 40
+                        float drive:angular:physics:stiffness = 55
+                        float drive:angular:physics:targetPosition = -0
+                        uniform token drive:angular:physics:type = "force"
+                        uniform token physics:axis = "X"
+                        rel physics:body0 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_right_link1>
+                        rel physics:body1 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_right_link2>
+                        point3f physics:localPos0 = (0, 0, 0.06)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (0.70710677, 0.70710677, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = -189.99998
+                        float physics:upperLimit = 9.999986
+                        float physxJoint:maxJointVelocity = 959.9716
+                        float state:angular:physics:position = -0
+                    }
+
+                    def Xform "D4_visual" (
+                        prepend references = @./D4_parts.usdc@</Parts/openarm_right_link2>
+                    )
+                    {
+                    }
+
+                    def Cube "D4_contact0" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        double size = 1
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.08322, 0.097976625, 0.119750045)
+                        double3 xformOp:translate = (-0.00678999999999895, -0.000022758663633496573, 0.010874599250215014)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "openarm_right_link3" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (-0.002104752, 0.00055490853, 0.0904747)
+                    float3 physics:diagonalInertia = (0.00066061306, 0.004319339, 0.0043720477)
+                    float physics:mass = 1.0738634
+                    quatf physics:principalAxes = (-0.0024994458, 0.70605284, 0.0094754705, 0.7080914)
+                    quatf xformOp:orient = (6.123234e-17, 0, 1, -0.0000018366001)
+                    double3 xformOp:translate = (-0.179, 0.15399975664965987, 1.1975235500328216)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def PhysicsRevoluteJoint "openarm_right_joint3" (
+                        prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysxJointAPI", "PhysicsJointStateAPI:angular"]
+                    )
+                    {
+                        float drive:angular:physics:damping = 1
+                        float drive:angular:physics:maxForce = 27
+                        float drive:angular:physics:stiffness = 30
+                        float drive:angular:physics:targetPosition = 0
+                        uniform token drive:angular:physics:type = "force"
+                        uniform token physics:axis = "Z"
+                        rel physics:body0 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_right_link2>
+                        rel physics:body1 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_right_link3>
+                        point3f physics:localPos0 = (0, 0, 0.06625)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1, 0, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = -89.999985
+                        float physics:upperLimit = 89.999985
+                        float physxJoint:maxJointVelocity = 311.99994
+                        float state:angular:physics:position = 0
+                    }
+
+                    def Xform "D4_visual" (
+                        prepend references = @./D4_parts.usdc@</Parts/openarm_right_link3>
+                    )
+                    {
+                    }
+
+                    def Cube "D4_contact0" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        double size = 1
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.07732097, 0.07650014, 0.18549824)
+                        double3 xformOp:translate = (-0.003839514653519449, -0.0027719322062608603, 0.08949860272411349)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "openarm_right_link4" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (-0.002900683, 0.0011942417, 0.06339637)
+                    float3 physics:diagonalInertia = (0.0003250488, 0.00051859574, 0.00062435545)
+                    float physics:mass = 0.6348535
+                    quatf physics:principalAxes = (0.084232934, -0.67974865, -0.05674666, 0.726379)
+                    quatf xformOp:orient = (6.123234e-17, 0, 1, -0.0000018366001)
+                    double3 xformOp:translate = (-0.179, 0.1539991918951281, 1.0437735500338587)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def PhysicsRevoluteJoint "openarm_right_joint4" (
+                        prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysxJointAPI", "PhysicsJointStateAPI:angular"]
+                    )
+                    {
+                        float drive:angular:physics:damping = 1
+                        float drive:angular:physics:maxForce = 27
+                        float drive:angular:physics:stiffness = 30
+                        float drive:angular:physics:targetPosition = 0
+                        uniform token drive:angular:physics:type = "force"
+                        uniform token physics:axis = "Y"
+                        rel physics:body0 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_right_link3>
+                        rel physics:body1 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_right_link4>
+                        point3f physics:localPos0 = (0, 0, 0.15375)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1, 0, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = 0
+                        float physics:upperLimit = 140
+                        float physxJoint:maxJointVelocity = 311.99994
+                        float state:angular:physics:position = 0
+                    }
+
+                    def Xform "D4_visual" (
+                        prepend references = @./D4_parts.usdc@</Parts/openarm_right_link4>
+                    )
+                    {
+                    }
+
+                    def Cube "D4_contact0" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        double size = 1
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.074995406, 0.08420005, 0.12797311)
+                        double3 xformOp:translate = (-0.0049977026969992705, 0.000028185643885628858, 0.035513110695223817)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "openarm_right_link5" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (-0.0030496651, 0.0008866902, 0.043079805)
+                    float3 physics:diagonalInertia = (0.0003233869, 0.0004205488, 0.00044806433)
+                    float physics:mass = 0.6156588
+                    quatf physics:principalAxes = (0.41391987, 0.54814225, -0.4110871, 0.59934783)
+                    quatf xformOp:orient = (6.123234e-17, 0, 1, -0.0000018366001)
+                    double3 xformOp:translate = (-0.179, 0.15399884110450834, 0.948273550034503)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def PhysicsRevoluteJoint "openarm_right_joint5" (
+                        prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysxJointAPI", "PhysicsJointStateAPI:angular"]
+                    )
+                    {
+                        float drive:angular:physics:damping = 0.1
+                        float drive:angular:physics:maxForce = 7
+                        float drive:angular:physics:stiffness = 10
+                        float drive:angular:physics:targetPosition = 0
+                        uniform token drive:angular:physics:type = "force"
+                        uniform token physics:axis = "Z"
+                        rel physics:body0 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_right_link4>
+                        rel physics:body1 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_right_link5>
+                        point3f physics:localPos0 = (0, 0, 0.0955)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1, 0, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = -89.999985
+                        float physics:upperLimit = 89.999985
+                        float physxJoint:maxJointVelocity = 1199.9998
+                        float state:angular:physics:position = 0
+                    }
+
+                    def Xform "D4_visual" (
+                        prepend references = @./D4_parts.usdc@</Parts/openarm_right_link5>
+                    )
+                    {
+                    }
+
+                    def Cube "D4_contact0" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        double size = 1
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.0776, 0.07600008, 0.13500005)
+                        double3 xformOp:translate = (-9.894862706971708e-15, 0.000028467380456684288, 0.06299955632696802)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "openarm_right_link6" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0.00036341298, 0.0003323053, -0.00009498375)
+                    float3 physics:diagonalInertia = (0.00014287542, 0.00015660639, 0.0001595182)
+                    float physics:mass = 0.47520277
+                    quatf physics:principalAxes = (0.97822315, -0.20283246, 0.03500645, -0.026702099)
+                    quatf xformOp:orient = (6.123234e-17, 0, 1, -0.0000018366001)
+                    double3 xformOp:translate = (-0.179, 0.15399839848388341, 0.8277735500353159)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def PhysicsRevoluteJoint "openarm_right_joint6" (
+                        prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysxJointAPI", "PhysicsJointStateAPI:angular"]
+                    )
+                    {
+                        float drive:angular:physics:damping = 0.1
+                        float drive:angular:physics:maxForce = 7
+                        float drive:angular:physics:stiffness = 10
+                        float drive:angular:physics:targetPosition = 0
+                        uniform token drive:angular:physics:type = "force"
+                        uniform token physics:axis = "X"
+                        rel physics:body0 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_right_link5>
+                        rel physics:body1 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_right_link6>
+                        point3f physics:localPos0 = (0, 0, 0.1205)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1, 0, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = -44.999992
+                        float physics:upperLimit = 44.999992
+                        float physxJoint:maxJointVelocity = 1199.9998
+                        float state:angular:physics:position = 0
+                    }
+
+                    def Xform "D4_visual" (
+                        prepend references = @./D4_parts.usdc@</Parts/openarm_right_link6>
+                    )
+                    {
+                    }
+
+                    def Cube "D4_contact0" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        double size = 1
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.075, 0.07250024, 0.121000096)
+                        double3 xformOp:translate = (-1.519617764955683e-14, -0.008221174853675343, -0.03200037776709843)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "openarm_right_link7" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (-0.000098974546, 0.0033724448, 0.061389197)
+                    float3 physics:diagonalInertia = (0.00015807858, 0.00036355178, 0.0003637831)
+                    float physics:mass = 0.40549713
+                    quatf physics:principalAxes = (-0.13394336, 0.6943048, -0.13394336, 0.6943048)
+                    quatf xformOp:orient = (6.123234e-17, 0, 1, -0.0000018366001)
+                    double3 xformOp:translate = (-0.179, 0.15399839848388341, 0.8277735500353159)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def PhysicsRevoluteJoint "openarm_right_joint7" (
+                        prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysxJointAPI", "PhysicsJointStateAPI:angular"]
+                    )
+                    {
+                        float drive:angular:physics:damping = 0.1
+                        float drive:angular:physics:maxForce = 7
+                        float drive:angular:physics:stiffness = 10
+                        float drive:angular:physics:targetPosition = 0
+                        uniform token drive:angular:physics:type = "force"
+                        uniform token physics:axis = "Y"
+                        rel physics:body0 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_right_link6>
+                        rel physics:body1 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_right_link7>
+                        point3f physics:localPos0 = (0, 0, 0)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1, 0, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = -89.999985
+                        float physics:upperLimit = 89.999985
+                        float physxJoint:maxJointVelocity = 1199.9998
+                        float state:angular:physics:position = 0
+                    }
+
+                    def Xform "D4_visual" (
+                        prepend references = @./D4_parts.usdc@</Parts/openarm_right_link7>
+                    )
+                    {
+                    }
+
+                    def Cube "D4_contact0" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        double size = 1
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.057, 0.06300003, 0.11300069)
+                        double3 xformOp:translate = (9.9999998155742e-7, 0.003029004216597018, 0.03899979417691756)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "openarm_right_hand" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0, 0, 0.005122941)
+                    float3 physics:diagonalInertia = (0.000054891425, 0.00025164548, 0.00029060934)
+                    float physics:mass = 0.17231117
+                    quatf physics:principalAxes = (0.68546474, 0, 0, 0.72810584)
+                    quatf xformOp:orient = (6.123234e-17, 0, 1, -0.0000018366001)
+                    double3 xformOp:translate = (-0.179, 0.15399803079654273, 0.7276735500359912)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def PhysicsFixedJoint "openarm_right_hand_joint"
+                    {
+                        rel physics:body0 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_right_link7>
+                        rel physics:body1 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_right_hand>
+                        point3f physics:localPos0 = (6.129357e-18, 0, 0.1001)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1, 0, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                    }
+
+                    def Xform "D4_visual" (
+                        prepend references = @./D4_parts.usdc@</Parts/openarm_right_hand>
+                    )
+                    {
+                    }
+
+                    def Cube "D4_contact0" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        double size = 1
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.071646094, 0.16811599, 0.031000406)
+                        double3 xformOp:translate = (9.999999854015673e-7, 0.000029262258933557272, 0.00490018167257557)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "openarm_right_right_finger" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0.0046466975, -0.012178906, 0.013352894)
+                    float3 physics:diagonalInertia = (0.000017270133, 0.00003373831, 0.00004240777)
+                    float physics:mass = 0.074449986
+                    quatf physics:principalAxes = (-0.43062797, 0.43588623, 0.627076, 0.4809765)
+                    quatf xformOp:orient = (6.123234e-17, 0, 1, -0.0000018366001)
+                    double3 xformOp:translate = (-0.179, 0.1049979756988702, 0.7126737300229026)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def PhysicsPrismaticJoint "openarm_right_finger_joint1" (
+                        prepend apiSchemas = ["PhysicsDriveAPI:linear", "PhysxJointAPI", "PhysicsJointStateAPI:linear"]
+                    )
+                    {
+                        float drive:linear:physics:damping = 100
+                        float drive:linear:physics:maxForce = 150.75
+                        float drive:linear:physics:stiffness = 20000
+                        float drive:linear:physics:targetPosition = -0.044
+                        uniform token drive:linear:physics:type = "force"
+                        uniform token physics:axis = "Y"
+                        rel physics:body0 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_right_hand>
+                        rel physics:body1 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_right_right_finger>
+                        point3f physics:localPos0 = (0, -0.005, 0.015)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1, 0, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = -0.044
+                        float physics:upperLimit = -0
+                        float physxJoint:maxJointVelocity = 0.661
+                        float state:linear:physics:position = -0.044
+                    }
+
+                    def Xform "D4_visual" (
+                        prepend references = @./D4_parts.usdc@</Parts/openarm_right_right_finger>
+                    )
+                    {
+                    }
+
+                    def Cube "D4_contact0" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        double size = 1
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.061, 0.03336175, 0.08879998)
+                        double3 xformOp:translate = (9.729810632602698e-7, -0.011789876841009957, 0.040500242713543064)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "openarm_right_left_finger" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (-0.0046466975, 0.012178906, 0.013352894)
+                    float3 physics:diagonalInertia = (0.000017270133, 0.00003373831, 0.00004240777)
+                    float physics:mass = 0.074449986
+                    quatf physics:principalAxes = (0.627076, -0.4809765, -0.43062797, -0.43588623)
+                    quatf xformOp:orient = (6.123234e-17, 0, 1, -0.0000018366001)
+                    double3 xformOp:translate = (-0.179, 0.20299797569820904, 0.7126733700492823)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                    def PhysicsPrismaticJoint "openarm_right_finger_joint2" (
+                        prepend apiSchemas = ["PhysicsDriveAPI:linear", "PhysxJointAPI", "PhysicsJointStateAPI:linear"]
+                    )
+                    {
+                        float drive:linear:physics:damping = 100
+                        float drive:linear:physics:maxForce = 150.75
+                        float drive:linear:physics:stiffness = 20000
+                        float drive:linear:physics:targetPosition = 0.044
+                        uniform token drive:linear:physics:type = "force"
+                        uniform token physics:axis = "Y"
+                        rel physics:body0 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_right_hand>
+                        rel physics:body1 = </World/AGV_configured_v66/TZAGV_B02_vendor_v4/TZAGV_B02_root/openarm_right_left_finger>
+                        point3f physics:localPos0 = (0, 0.005, 0.015)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1, 0, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = 0
+                        float physics:upperLimit = 0.044
+                        float physxJoint:maxJointVelocity = 0.661
+                        float state:linear:physics:position = 0.044
+                    }
+
+                    def Xform "D4_visual" (
+                        prepend references = @./D4_parts.usdc@</Parts/openarm_right_left_finger>
+                    )
+                    {
+                    }
+
+                    def Cube "D4_contact0" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        double size = 1
+                        token visibility = "invisible"
+                        float3 xformOp:scale = (0.061, 0.033361163, 0.08880059)
+                        double3 xformOp:translate = (0.00000102701890537793, 0.01184868340698204, 0.04050008395783659)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+            }
+        }
+
+        over "CustomRobot_v3" (
+            active = false
+        )
+        {
+        }
+    }
+}
+
+over "PhysicsScene" (
+    prepend apiSchemas = ["PhysxSceneAPI"]
+)
+{
+    int physxScene:timeStepsPerSecond = 180
+}
+

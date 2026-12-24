@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.key
+*.pem
+*.pfx
+.env
+.env.*
+.venv/
+runs/
+D4_data/
+brake_logs/
+*.bak
+*.log
+.DS_Store
