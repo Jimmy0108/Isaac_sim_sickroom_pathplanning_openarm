@@ -87,7 +87,7 @@ git push -u origin HEAD
 
 1. **作者**在 GitHub 選 **Pull requests → New pull request**，base 選 `main`，compare 選自己的分支。依範本附上基準比較、重跑步驟和回復方式。尚未完成可先開 Draft。
 2. **另一人**在 **Files changed** 檢查差異並重跑關鍵案例，從 **Review changes** 選 **Request changes** 或 **Approve**。作者修正後推回同一分支。
-3. **合併者**確認 `openarm` 通過、討論已解決。目前由團隊約定互審，尚未強制核准人數。若主線已更新，先用 **Update branch** 或在工作分支執行 `git fetch origin`、`git merge origin/main`，解完衝突後測試並推送。最後選 **Squash and merge**，確認標題能說明這次變更。
+3. **合併者**確認 `openarm` 通過、討論已解決，並取得另一位有寫入權者核准。變更內容後須重新審查。若主線已更新，先用 **Update branch** 或在工作分支執行 `git fetch origin`、`git merge origin/main`，解完衝突後測試並推送。最後選 **Squash and merge**，確認標題能說明這次變更。
 4. **合併後**用 **Delete branch** 清理該次短期分支，保留研究資料分支。兩人都回到本機主線同步。正式實驗另記實際驗證的提交，合併後重測再標記版本。
 
 ```bash
