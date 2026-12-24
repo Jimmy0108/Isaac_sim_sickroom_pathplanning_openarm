@@ -29,4 +29,4 @@ python3 robots/openarm/check.py
 
 ## 歷史資料保護
 
-CI 以 PR 基準提交核對 D4.1 的 CPU_tests.csv、兩份發布 ZIP 及各自的 SHA256SUMS.txt 條目。ZIP 只核對 Git LFS 物件識別碼，完整檔案驗證仍須執行 --full。開發中可修改程式，另存新版本的測試證據和發布包。
+CI 以 PR 基準提交核對 D4.1 的 CPU_tests.csv、兩份發布 ZIP 及各自的 SHA256SUMS.txt 條目。清單不可漏列原有檔案，也不可引用不存在的檔案。ZIP 只核對 Git LFS 物件識別碼，完整檔案驗證仍須執行 --full。開發中可修改程式，另存新版本的測試證據和發布包。
